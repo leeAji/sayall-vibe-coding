@@ -1,0 +1,201 @@
+{
+  "schemaNote": "Desensitized SayAll v2.0.20+ button profile for Antigravity Desktop (com.google.antigravity). Use scripts/install-preset.py to safely merge without overwriting existing profiles.",
+  "formatVersion": 2,
+  "applicationRule": {
+    "bundleIdentifier": "com.google.antigravity",
+    "buttonProfileID": "A67C2B10-8F34-4D2E-9A1B-7E4F8C3D2A01",
+    "enabled": true,
+    "id": "B78D3C21-9A45-4E3F-8B2C-6F5A9D4E3B12"
+  },
+  "profile": {
+    "bindings": [
+      {
+        "button": "up",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "向上滚动",
+            "id": "host.action.scrollUp",
+            "payload": "eyJzaG9ydGN1dCI6eyJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjAsImtleUxhYmVsIjoiUGFnZSBVcCIsImtleUNvZGUiOjExNn0sImFjdGlvbiI6InNjcm9sbFVwIn0="
+          }
+        }
+      },
+      {
+        "button": "down",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "向下滚动",
+            "id": "host.action.scrollDown",
+            "payload": "eyJhY3Rpb24iOiJzY3JvbGxEb3duIn0="
+          }
+        }
+      },
+      {
+        "button": "left",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌃⌥←",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjEyMywia2V5TGFiZWwiOiLihpAiLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjc4NjQzMn19"
+          }
+        }
+      },
+      {
+        "button": "right",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌃⌥→",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjEyNCwia2V5TGFiZWwiOiLihpIiLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjc4NjQzMn19"
+          }
+        }
+      },
+      {
+        "button": "ok",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌃⌥↩",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjM2LCJrZXlMYWJlbCI6IuKGqSIsIm1vZGlmaWVyRmxhZ3NSYXdWYWx1ZSI6Nzg2NDMyfX0="
+          }
+        }
+      },
+      {
+        "button": "back",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⎋",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjUzLCJrZXlMYWJlbCI6IuKOiyIsIm1vZGlmaWVyRmxhZ3NSYXdWYWx1ZSI6MH19"
+          }
+        }
+      },
+      {
+        "button": "home",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌃⌥M",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjQ2LCJrZXlMYWJlbCI6Ik0iLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjc4NjQzMn19"
+          }
+        }
+      },
+      {
+        "button": "home",
+        "trigger": "longPress"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌃⌥P",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjM1LCJrZXlMYWJlbCI6IlAiLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjc4NjQzMn19"
+          }
+        }
+      },
+      {
+        "button": "volume_up",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌃⌥↑",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjEyNiwia2V5TGFiZWwiOiLihpEiLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjc4NjQzMn19"
+          }
+        }
+      },
+      {
+        "button": "volume_up",
+        "trigger": "longPress"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌃⌥]",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjMwLCJrZXlMYWJlbCI6Il0iLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjc4NjQzMn19"
+          }
+        }
+      },
+      {
+        "button": "volume_down",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌃⌥↓",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjEyNSwia2V5TGFiZWwiOiLihpMiLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjc4NjQzMn19"
+          }
+        }
+      },
+      {
+        "button": "volume_down",
+        "trigger": "longPress"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌃⌥[",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjMzLCJrZXlMYWJlbCI6IlsiLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjc4NjQzMn19"
+          }
+        }
+      },
+      {
+        "button": "power",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌃⌥X",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjcsImtleUxhYmVsIjoiWCIsIm1vZGlmaWVyRmxhZ3NSYXdWYWx1ZSI6Nzg2NDMyfX0="
+          }
+        }
+      }
+    ],
+    "holdModes": {
+      "back": "once",
+      "down": "repeatSingle",
+      "home": "once",
+      "left": "once",
+      "menu": "once",
+      "ok": "once",
+      "power": "once",
+      "right": "once",
+      "tv": "once",
+      "up": "repeatSingle",
+      "volume_down": "once",
+      "volume_up": "once"
+    },
+    "id": "A67C2B10-8F34-4D2E-9A1B-7E4F8C3D2A01",
+    "name": "Antigravity",
+    "source": "local",
+    "usesGeneratedDefaultName": false
+  }
+}

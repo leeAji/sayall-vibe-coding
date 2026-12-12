@@ -1,0 +1,10 @@
+{
+  "note": "SayAll filters 'menu' key inside per-app button-profiles.json, so Menu (≡) -> ⌃⌥N (New Conversation) is bound globally in com.hd838a.RemoteMic defaults.",
+  "button": "menu",
+  "bindingAction": "customShortcut",
+  "shortcut": {
+    "keyCode": 45,
+    "keyLabel": "N",
+    "modifierFlagsRawValue": 786432
+  }
+}
