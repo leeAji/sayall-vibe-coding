@@ -11,7 +11,7 @@
 ![Platform](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple&logoColor=white)
 ![SayAll](https://img.shields.io/badge/SayAll-v2.0.20%2B-4c1)
 ![Remote](https://img.shields.io/badge/Hardware-Xiaomi%20RC003-FF6900)
-![Tests](https://img.shields.io/badge/Unit%20Tests-6%20Passing-2ea44f)
+![Tests](https://img.shields.io/badge/Unit%20Tests-7%20Passing-2ea44f)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 </div>
@@ -31,8 +31,8 @@
 | 工具 / 客户端 | 预设目录 (`--preset`) | 状态 | 说明 |
 | :--- | :--- | :--- | :--- |
 | **Antigravity Desktop** | `presets/antigravity/` | ✅ 已上线（14 键） | 滚屏、回顶/底、切对话、新开对话、二维调模型与思考、选项目、独立急停全覆盖 |
+| **Codex / ChatGPT Desktop** | `presets/codex/` | ✅ 已上线（13 键 · 社区尝鲜） | 零插件直连 `com.openai.codex`，滚屏、回顶/底、切对话、新对话、选项目、配合 `keybindings.json` 升降思考等级 |
 | **Claude Code** | `presets/claude-code/` | 🚧 规划中 | 终端 / 桌面端语音交互、审批确认、打断与会话切换预设 |
-| **Codex** | `presets/codex/` | 🚧 规划中 | Codex App / CLI 语音驱动与快捷审批预设 |
 | **CodeBuddy / Cursor** | `presets/codebuddy/` · `presets/cursor/` | 🚧 规划中 | 主流 AI IDE 聊天侧栏、补全接收与多对话盲操预设 |
 
 > 欢迎直接按 `presets/antigravity/` 的格式提交 PR，为更多 AI 编程工具贡献预设！
@@ -68,6 +68,9 @@ python3 scripts/install-preset.py --preset antigravity --dry-run
 
 # 3. 正式无损合并安装（自动备份 + 退出 SayAll + 合并预设 + 绑定目录键 + 重启 SayAll）
 python3 scripts/install-preset.py --preset antigravity
+
+# 也可同步无损合并 Codex / ChatGPT Desktop 预设（不会覆盖 Antigravity / 微信等已有方案）
+python3 scripts/install-preset.py --preset codex
 ```
 
 > [!TIP]
@@ -120,6 +123,26 @@ zsh scripts/rollback-preset.sh "$HOME/Library/Application Support/Remote Mic/Mac
 
 ---
 
+## 🤖 Codex / ChatGPT Desktop 13 键预设（`presets/codex/`）
+
+> [!TIP]
+> 面向 `com.openai.codex`（ChatGPT Desktop 内置 Codex），**零插件直连**，键位逻辑与 Antigravity 保持高度一致（社区尝鲜版，欢迎 Issue/PR 反馈手感）。
+> 如需开启 **音量 + / - 长按直接升降思考等级**，请将 `presets/codex/keybindings.json` 复制到 `~/.codex/keybindings.json`（如已打开 ChatGPT 重启一次生效）。
+
+| 物理按键 | 触发方式 | 发送信号 / 动作 | 实际用途 |
+| :--- | :--- | :--- | :--- |
+| **语音键** | 硬件长按（PTT） | `Fn` | 按住说话、松手上屏 |
+| **OK 键** | 单击 | `↩` | 发送消息 / 审批确认 |
+| **上 / 下** | 单击 / 长按连发 | 系统滚轮 | 顺滑浏览长回复 |
+| **左 / 右** | 纯单击（0ms） | `scrollToTop` / `scrollToBottom` | 一键回顶 / 一键回到底部 |
+| **音量 + / -** | 单击 | `⌘⌥[` / `⌘⌥]` | 切换上 / 下一个侧边栏对话 |
+| **音量 + / -** | **长按** | **`⌃⌥]` / `⌃⌥[`** | **免弹窗直接升 / 降思考等级**（配合 `~/.codex/keybindings.json`） |
+| **主页键（`⌂`）** | 单击 | `⌘N` | 新建对话 |
+| **主页键（`⌂`）** | **长按** | **`⌘⌥⇧O`** | 打开项目选择器 |
+| **返回键 / 电源键** | 单击 | `⎋` | 关浮层 / 拒绝审批 / 停止生成 |
+
+---
+
 ## ⚡ 语音极速连按调优（根治 1~2 秒哑火）
 
 实测小米蓝牙遥控器 2 Pro（BLE ATVV）本身在松手后只有 ~200–300ms 尾包排空；绝大多数「说完快按不灵敏」都是输入法侧瓶颈：
@@ -140,9 +163,12 @@ zsh scripts/rollback-preset.sh "$HOME/Library/Application Support/Remote Mic/Mac
 ```text
 sayall-vibe-coding/
 ├── presets/
-│   └── antigravity/
-│       ├── profile.json               # 脱敏纯净 13 键 Antigravity Profile 与匹配规则
-│       └── menu-global-binding.json   # 全局目录键 ≡ -> ⌃⌥N 精确键码配置
+│   ├── antigravity/
+│   │   ├── profile.json               # 脱敏纯净 13 键 Antigravity Profile 与匹配规则
+│   │   └── menu-global-binding.json   # 全局目录键 ≡ -> ⌃⌥N 精确键码配置
+│   └── codex/
+│       ├── profile.json               # 脱敏纯净 Codex / ChatGPT Desktop 匹配规则与键位
+│       └── keybindings.json           # ChatGPT 思考等级升降档快捷键示例（~/.codex/keybindings.json）
 ├── scripts/
 │   ├── install-preset.py              # 零依赖多工具无损合并安装脚本（支持 --preset / --dry-run）
 │   └── rollback-preset.sh             # 一键备份回滚脚本

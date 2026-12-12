@@ -1,0 +1,201 @@
+{
+  "schemaNote": "Desensitized SayAll v2.0.20+ button profile for Codex / ChatGPT Desktop (com.openai.codex). Use scripts/install-preset.py --preset codex to safely merge without overwriting existing profiles.",
+  "formatVersion": 2,
+  "applicationRule": {
+    "bundleIdentifier": "com.openai.codex",
+    "buttonProfileID": "C89E4D32-1B56-4F7A-9C3D-8E6B2A1F4C02",
+    "enabled": true,
+    "id": "D90F5E43-2C67-4A8B-8D4E-9F7C3B2A5D13"
+  },
+  "profile": {
+    "bindings": [
+      {
+        "button": "up",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "向上滚动",
+            "id": "host.action.scrollUp",
+            "payload": "eyJhY3Rpb24iOiJzY3JvbGxVcCJ9"
+          }
+        }
+      },
+      {
+        "button": "down",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "向下滚动",
+            "id": "host.action.scrollDown",
+            "payload": "eyJhY3Rpb24iOiJzY3JvbGxEb3duIn0="
+          }
+        }
+      },
+      {
+        "button": "left",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "滚到顶部",
+            "id": "host.action.scrollToTop",
+            "payload": "eyJhY3Rpb24iOiJzY3JvbGxUb1RvcCJ9"
+          }
+        }
+      },
+      {
+        "button": "right",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "滚到底部",
+            "id": "host.action.scrollToBottom",
+            "payload": "eyJhY3Rpb24iOiJzY3JvbGxUb0JvdHRvbSJ9"
+          }
+        }
+      },
+      {
+        "button": "ok",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "↩",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjM2LCJrZXlMYWJlbCI6IuKGqSIsIm1vZGlmaWVyRmxhZ3NSYXdWYWx1ZSI6MH19"
+          }
+        }
+      },
+      {
+        "button": "back",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⎋",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjUzLCJrZXlMYWJlbCI6IuKOiyIsIm1vZGlmaWVyRmxhZ3NSYXdWYWx1ZSI6MH19"
+          }
+        }
+      },
+      {
+        "button": "home",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌘N",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjQ1LCJrZXlMYWJlbCI6Ik4iLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjEwNDg1NzZ9fQ=="
+          }
+        }
+      },
+      {
+        "button": "home",
+        "trigger": "longPress"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌘⌥⇧O",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjMxLCJrZXlMYWJlbCI6Ik8iLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjE3MDM5MzZ9fQ=="
+          }
+        }
+      },
+      {
+        "button": "volume_up",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌘⌥[",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjMzLCJrZXlMYWJlbCI6IlsiLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjE1NzI4NjR9fQ=="
+          }
+        }
+      },
+      {
+        "button": "volume_up",
+        "trigger": "longPress"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌃⌥]",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjMwLCJrZXlMYWJlbCI6Il0iLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjc4NjQzMn19"
+          }
+        }
+      },
+      {
+        "button": "volume_down",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌘⌥]",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjMwLCJrZXlMYWJlbCI6Il0iLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjE1NzI4NjR9fQ=="
+          }
+        }
+      },
+      {
+        "button": "volume_down",
+        "trigger": "longPress"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⌃⌥[",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjMzLCJrZXlMYWJlbCI6IlsiLCJtb2RpZmllckZsYWdzUmF3VmFsdWUiOjc4NjQzMn19"
+          }
+        }
+      },
+      {
+        "button": "power",
+        "trigger": "singleClick"
+      },
+      {
+        "host": {
+          "_0": {
+            "displayName": "⎋",
+            "id": "host.action.customShortcut",
+            "payload": "eyJhY3Rpb24iOiJjdXN0b21TaG9ydGN1dCIsInNob3J0Y3V0Ijp7ImtleUNvZGUiOjUzLCJrZXlMYWJlbCI6IuKOiyIsIm1vZGlmaWVyRmxhZ3NSYXdWYWx1ZSI6MH19"
+          }
+        }
+      }
+    ],
+    "holdModes": {
+      "back": "once",
+      "down": "repeatSingle",
+      "home": "once",
+      "left": "once",
+      "menu": "once",
+      "ok": "once",
+      "power": "once",
+      "right": "once",
+      "tv": "once",
+      "up": "repeatSingle",
+      "volume_down": "once",
+      "volume_up": "once"
+    },
+    "id": "C89E4D32-1B56-4F7A-9C3D-8E6B2A1F4C02",
+    "name": "Codex (ChatGPT)",
+    "source": "local",
+    "usesGeneratedDefaultName": false
+  }
+}

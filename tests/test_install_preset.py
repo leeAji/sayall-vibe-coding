@@ -24,12 +24,26 @@ class InstallPresetTests(unittest.TestCase):
         self.preset = installer.load_json(REPO_ROOT / "presets" / "antigravity" / "profile.json")
         self.menu_spec = installer.load_json(REPO_ROOT / "presets" / "antigravity" / "menu-global-binding.json")
 
-    def test_discover_presets_includes_antigravity(self) -> None:
+    def test_discover_presets_includes_antigravity_and_codex(self) -> None:
         presets = installer.discover_presets()
         self.assertIn("antigravity", presets)
+        self.assertIn("codex", presets)
         self.assertEqual(installer.main(["--list-presets"]), 0)
         with self.assertRaises(FileNotFoundError):
             installer.resolve_preset_paths("non-existent-tool")
+
+    def test_codex_preset_install_coexists_with_antigravity(self) -> None:
+        codex_preset = installer.load_json(REPO_ROOT / "presets" / "codex" / "profile.json")
+        with_agy = installer.merge_button_profiles(None, self.preset)
+        with_both = installer.merge_button_profiles(with_agy, codex_preset)
+        self.assertEqual(with_both["selections"][0]["mode"], "manual")
+        bundles = [r["bundleIdentifier"] for r in with_both["applicationRules"]]
+        self.assertIn("com.google.antigravity", bundles)
+        self.assertIn("com.openai.codex", bundles)
+        codex = next(p for p in with_both["profiles"] if p["name"] == "Codex (ChatGPT)")
+        self.assertEqual(len(codex["bindings"]), 26)
+        # Idempotent re-merge
+        self.assertEqual(with_both, installer.merge_button_profiles(with_both, codex_preset))
 
     def test_fresh_install_creates_manual_mode_and_rule(self) -> None:
         merged = installer.merge_button_profiles(None, self.preset)

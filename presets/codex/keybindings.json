@@ -1,0 +1,10 @@
+[
+  {
+    "command": "composer.increaseReasoningEffort",
+    "key": "Ctrl+Alt+]"
+  },
+  {
+    "command": "composer.decreaseReasoningEffort",
+    "key": "Ctrl+Alt+["
+  }
+]

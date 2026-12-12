@@ -11,7 +11,7 @@ Zero Double-Click Lag · Multi-IDE Presets · Preserves Existing Profiles · One
 ![Platform](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple&logoColor=white)
 ![SayAll](https://img.shields.io/badge/SayAll-v2.0.20%2B-4c1)
 ![Remote](https://img.shields.io/badge/Hardware-Xiaomi%20RC003-FF6900)
-![Tests](https://img.shields.io/badge/Unit%20Tests-6%20Passing-2ea44f)
+![Tests](https://img.shields.io/badge/Unit%20Tests-7%20Passing-2ea44f)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 </div>
@@ -31,8 +31,8 @@ Zero Double-Click Lag · Multi-IDE Presets · Preserves Existing Profiles · One
 | Tool / Client | Preset (`--preset`) | Status | Notes |
 | :--- | :--- | :--- | :--- |
 | **Antigravity Desktop** | `antigravity` | ✅ Ready (14 keys) | Scroll, top/bottom, chat switch, new chat, 2D model/effort panel, project picker, emergency stop |
+| **Codex / ChatGPT Desktop** | `codex` | ✅ Ready (13 keys · Community Preview) | Zero-plugin preset for `com.openai.codex`: scroll, top/bottom, thread nav, new chat, project picker, reasoning effort via `keybindings.json` |
 | **Claude Code** | `claude-code` | 🚧 Planned | Voice dictation, approval actions, interrupt & session navigation |
-| **Codex** | `codex` | 🚧 Planned | Codex App / CLI voice workflow & quick confirm bindings |
 | **CodeBuddy / Cursor** | `codebuddy` · `cursor` | 🚧 Planned | Chat sidebar, accept/reject & multi-thread navigation |
 
 ---
@@ -66,6 +66,9 @@ python3 scripts/install-preset.py --preset antigravity --dry-run
 
 # 3. Backup, merge preset & relaunch SayAll
 python3 scripts/install-preset.py --preset antigravity
+
+# Also merge the Codex / ChatGPT Desktop preset non-destructively (coexists with Antigravity / WeChat)
+python3 scripts/install-preset.py --preset codex
 ```
 
 To skip modifying the global Menu (`≡`) key:
@@ -113,6 +116,26 @@ Press Menu(≡) for New Chat
         └─▶ (Switch Model/Effort) Click Home(⌂) → Up/Down model, Left/Right effort → OK
               └─▶ Hold Voice to dictate → Press OK to send
 ```
+
+---
+
+## 🤖 Codex / ChatGPT Desktop 13-Key Preset (`presets/codex/`)
+
+> [!TIP]
+> Built for `com.openai.codex` (ChatGPT Desktop with built-in Codex) — **zero plugins required**, sharing the same muscle memory as Antigravity (community preview; feedback & PRs welcome).
+> To enable **Vol +/- long-press reasoning effort stepping**, copy `presets/codex/keybindings.json` to `~/.codex/keybindings.json` (restart ChatGPT once if already running).
+
+| Remote Button | Trigger | Signal / Action | Behavior |
+| :--- | :--- | :--- | :--- |
+| **Voice** | Hardware Hold (PTT) | `Fn` | Push-to-talk dictation |
+| **OK** | Click | `↩` | Send message / approve action |
+| **Up / Down** | Click / Hold Repeat | Native Scroll | Smooth chat scrolling |
+| **Left / Right** | Click (0ms) | `scrollToTop` / `scrollToBottom` | Jump to top / jump to bottom |
+| **Vol + / -** | Click | `⌘⌥[` / `⌘⌥]` | Previous / Next sidebar thread |
+| **Vol + / -** | **Long Press** | **`⌃⌥]` / `⌃⌥[`** | **Headless reasoning effort Up / Down** (via `~/.codex/keybindings.json`) |
+| **Home (`⌂`)** | Click | `⌘N` | New conversation |
+| **Home (`⌂`)** | **Long Press** | **`⌘⌥⇧O`** | Open project picker |
+| **Back / Power** | Click | `⎋` | Dismiss overlay / decline / stop generation |
 
 ---
 
