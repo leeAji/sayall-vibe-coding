@@ -1,6 +1,6 @@
 # Antigravity `⌃⌥*` Remote Command Bridge Protocol
 
-This protocol defines the conflict-free `Control + Option` (`⌃⌥`) shortcut contract shared by **SayAll + Xiaomi RC003** (`sayall-antigravity`) and **Ulanzi AU05** ([VibeKey Flow](https://github.com/leeAji/vibekey-flow)).
+This protocol defines the conflict-free `Control + Option` (`⌃⌥`) shortcut contract shared by **SayAll Vibe Coding** ([leeAji/sayall-vibe-coding](https://github.com/leeAji/sayall-vibe-coding)) and **Ulanzi AU05** ([leeAji/vibekey-flow](https://github.com/leeAji/vibekey-flow)).
 
 ## Why `ev.code` + `Control + Option`?
 

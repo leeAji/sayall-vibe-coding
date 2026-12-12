@@ -21,8 +21,15 @@ spec.loader.exec_module(installer)
 
 class InstallPresetTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.preset = installer.load_json(REPO_ROOT / "presets" / "antigravity-profile.json")
-        self.menu_spec = installer.load_json(REPO_ROOT / "presets" / "menu-global-binding.json")
+        self.preset = installer.load_json(REPO_ROOT / "presets" / "antigravity" / "profile.json")
+        self.menu_spec = installer.load_json(REPO_ROOT / "presets" / "antigravity" / "menu-global-binding.json")
+
+    def test_discover_presets_includes_antigravity(self) -> None:
+        presets = installer.discover_presets()
+        self.assertIn("antigravity", presets)
+        self.assertEqual(installer.main(["--list-presets"]), 0)
+        with self.assertRaises(FileNotFoundError):
+            installer.resolve_preset_paths("non-existent-tool")
 
     def test_fresh_install_creates_manual_mode_and_rule(self) -> None:
         merged = installer.merge_button_profiles(None, self.preset)
@@ -111,6 +118,7 @@ class InstallPresetTests(unittest.TestCase):
             self.assertFalse(profiles_file.exists())
 
             rc_run = installer.main([
+                "--preset", "antigravity",
                 "--no-restart",
                 "--profiles-path", str(profiles_file),
                 "--plist-path", str(plist_file),

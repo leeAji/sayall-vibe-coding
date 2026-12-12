@@ -26,10 +26,29 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PRESET_PATH = REPO_ROOT / "presets" / "antigravity-profile.json"
-MENU_BINDING_PATH = REPO_ROOT / "presets" / "menu-global-binding.json"
+PRESETS_DIR = REPO_ROOT / "presets"
+DEFAULT_PRESET_NAME = "antigravity"
 DEFAULT_PROFILES_PATH = Path.home() / "Library/Application Support/Remote Mic/Macros/button-profiles.json"
 SAYALL_DOMAIN = "com.hd838a.RemoteMic"
+
+
+def discover_presets(presets_dir: Path = PRESETS_DIR) -> list[str]:
+    if not presets_dir.is_dir():
+        return []
+    return sorted(
+        d.name for d in presets_dir.iterdir()
+        if d.is_dir() and (d / "profile.json").is_file()
+    )
+
+
+def resolve_preset_paths(preset_name: str, presets_dir: Path = PRESETS_DIR) -> tuple[Path, Path | None]:
+    preset_dir = presets_dir / preset_name
+    profile_path = preset_dir / "profile.json"
+    if not profile_path.is_file():
+        available = ", ".join(discover_presets(presets_dir)) or "(none)"
+        raise FileNotFoundError(f"Unknown preset '{preset_name}'. Available presets: {available}")
+    menu_path = preset_dir / "menu-global-binding.json"
+    return profile_path, (menu_path if menu_path.is_file() else None)
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -198,9 +217,11 @@ def import_live_plist(src: Path) -> None:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Install Antigravity 14-key preset into SayAll.")
+    parser = argparse.ArgumentParser(description="Install a Vibe Coding preset into SayAll without overwriting existing profiles.")
+    parser.add_argument("--preset", default=DEFAULT_PRESET_NAME, help=f"Preset name under presets/ (default: {DEFAULT_PRESET_NAME}).")
+    parser.add_argument("--list-presets", action="store_true", help="List available presets and exit.")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without modifying disk or defaults.")
-    parser.add_argument("--skip-menu-key", action="store_true", help="Do not bind global Menu (≡) -> ⌃⌥N.")
+    parser.add_argument("--skip-menu-key", action="store_true", help="Do not bind global Menu (≡) key.")
     parser.add_argument("--no-restart", action="store_true", help="Do not quit/relaunch SayAll automatically.")
     parser.add_argument("--profiles-path", type=Path, default=DEFAULT_PROFILES_PATH, help="Custom button-profiles.json path.")
     parser.add_argument("--plist-path", type=Path, default=None, help="Operate on a plist file instead of live macOS defaults.")
@@ -210,18 +231,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    preset = load_json(PRESET_PATH)
-    menu_spec = load_json(MENU_BINDING_PATH)
+    if args.list_presets:
+        for name in discover_presets():
+            print(name)
+        return 0
+
+    preset_path, menu_binding_path = resolve_preset_paths(args.preset)
+    preset = load_json(preset_path)
+    menu_spec = load_json(menu_binding_path) if menu_binding_path else None
 
     profiles_path: Path = args.profiles_path.expanduser()
     existing_profiles = load_json(profiles_path) if profiles_path.exists() else None
     merged_profiles = merge_button_profiles(existing_profiles, preset)
 
+    print(f"[plan] preset          : {args.preset} ({preset['profile']['name']})")
     print(f"[plan] target profiles : {profiles_path}")
     print(f"[plan] profile count   : {len(existing_profiles.get('profiles', [])) if existing_profiles else 0} -> {len(merged_profiles['profiles'])}")
     print(f"[plan] app rule count  : {len(existing_profiles.get('applicationRules', [])) if existing_profiles else 0} -> {len(merged_profiles['applicationRules'])}")
     print(f"[plan] selection mode  : {merged_profiles['selections'][0]['mode']}")
-    print(f"[plan] global menu key : {'skip' if args.skip_menu_key else 'Menu (≡) -> ⌃⌥N'}")
+    print(f"[plan] global menu key : {'skip' if (args.skip_menu_key or not menu_spec) else 'Menu (≡) -> ⌃⌥N'}")
 
     if args.dry_run:
         print("[dry-run] Validation passed. No files or defaults were modified.")
@@ -245,7 +273,7 @@ def main(argv: list[str] | None = None) -> int:
         f.write("\n")
     print("[done] Updated button-profiles.json")
 
-    if not args.skip_menu_key:
+    if not args.skip_menu_key and menu_spec is not None:
         if args.plist_path is not None:
             plist_file = args.plist_path.expanduser()
             if plist_file.exists():
